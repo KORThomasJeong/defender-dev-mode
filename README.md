@@ -6,11 +6,13 @@ Claude Code 같은 에이전트가 타입 검사, 테스트, 빌드를 동시에
 
 ## 설치
 
-PowerShell을 열고 실행합니다. 비공개 레포라 [GitHub CLI](https://cli.github.com) 로그인(`gh auth login`)이 먼저 필요합니다.
+PowerShell을 열고 붙여 넣습니다. git이나 로그인은 필요 없습니다.
 
 ```powershell
-gh repo clone KORThomasJeong/defender-dev-mode "$HOME\defender-dev-mode"
-powershell -ExecutionPolicy Bypass -File "$HOME\defender-dev-mode\install.ps1"
+$t = "$env:TEMP\defender-dev-mode"
+Invoke-WebRequest https://github.com/KORThomasJeong/defender-dev-mode/archive/refs/heads/main.zip -OutFile "$t.zip" -UseBasicParsing
+Expand-Archive "$t.zip" $t -Force
+powershell -ExecutionPolicy Bypass -File "$t\defender-dev-mode-main\install.ps1"
 ```
 
 바탕화면에 바로가기가 두 개 생깁니다. 관리자 권한을 묻는 창이 뜨면 "예"를 누릅니다.
@@ -37,14 +39,7 @@ powershell -ExecutionPolicy Bypass -File "$HOME\Scripts\defender-dev\defender-de
 
 ## 업데이트와 제거
 
-```powershell
-# 업데이트
-git -C "$HOME\defender-dev-mode" pull
-powershell -ExecutionPolicy Bypass -File "$HOME\defender-dev-mode\install.ps1"
-
-# 제거 (제외도 함께 되돌립니다)
-powershell -ExecutionPolicy Bypass -File "$HOME\defender-dev-mode\install.ps1" -Uninstall
-```
+업데이트는 위 설치 명령을 다시 실행하면 됩니다. 제거는 위 명령의 마지막 줄 끝에 `-Uninstall`을 붙여 실행합니다. 제외도 함께 되돌립니다.
 
 ## 주의
 
